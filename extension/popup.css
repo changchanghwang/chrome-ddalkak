@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; width: 324px; color: #1c2b24; background: #f7f7f2; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+header { padding: 16px 16px 12px; }
+h1 { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 19px; letter-spacing: -.06em; }
+button { color: inherit; font: inherit; cursor: pointer; }
+header button, footer button { border: 0; background: transparent; padding: 5px; color: #395e48; font-size: 12px; font-weight: 650; white-space: nowrap; }
+main { margin: 0 12px 12px; padding: 3px; border: 1px solid #d9ddd1; border-radius: 12px; background: white; }
+main button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 11px; border: 0; border-radius: 8px; background: none; text-align: left; }
+main small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: #536457; }
+main button.capture small { color: #d0e1d4; }
+main button:hover { background: #edf2e9; }
+main button.capture { background: #244e3c; color: white; font-weight: 650; }
+main button.capture:hover { background: #193e2e; }
+kbd { color: #55635a; background: #f3f4ef; padding: 2px 6px; border: 1px solid #dce0d7; border-radius: 5px; font: 12px/1.3 -apple-system, sans-serif; letter-spacing: 1px; }
+.capture kbd { background: #345e4b; border-color: #638370; color: white; }
+footer { border-top: 1px solid #dce0d7; padding: 7px 12px; }
+footer p { font-size: 11px; line-height: 1.5; color: #55635a; margin: 0; }
+button:focus-visible { outline: 2px solid #167445; outline-offset: 1px; }
+
+body.copying > :not(#image-job) { display: none; }
+#image-job:not([hidden]) { display: flex; align-items: center; gap: 10px; padding: 14px; }
+#image-job p { margin: 0; flex: 1; }
+#image-job button { border: 0; border-radius: 6px; padding: 6px 10px; background: #244e3c; color: white; }

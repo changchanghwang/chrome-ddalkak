@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "딸깍 · 탭과 캡처",
+  "version": "1.2.0",
+  "description": "요소와 영역을 캡처하고, 주소 복사와 세로 탭 이동, 탭 복제를 단축키로 실행합니다.",
+  "minimum_chrome_version": "127",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "offscreen",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "딸깍",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "capture": {
+      "suggested_key": {
+        "mac": "Command+Shift+2"
+      },
+      "description": "요소 또는 영역 캡처"
+    },
+    "copy-url": {
+      "description": "현재 주소 복사",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+C"
+      }
+    },
+    "previous-tab": {
+      "description": "위쪽 탭으로 이동",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+Up"
+      }
+    },
+    "next-tab": {
+      "description": "아래쪽 탭으로 이동",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+Down"
+      }
+    },
+    "duplicate-tab": {
+      "description": "현재 탭 복제"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "shortcuts.js",
+        "toast.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file:///*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "studio.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>딸깍</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body hidden>
+  <section id="image-job" hidden>
+    <img src="icons/32.png" width="26" height="26" alt="딸깍">
+    <p role="status">이미지를 복사하는 중입니다.</p>
+    <button id="confirm-image-copy" hidden>이미지 복사</button>
+  </section>
+  <header>
+    <h1><img src="icons/32.png" width="26" height="26" alt="">딸깍</h1>
+    <button id="library">라이브러리 <span aria-hidden="true">↗</span></button>
+  </header>
+  <main aria-label="현재 탭 작업">
+    <button class="capture" data-command="capture"><span>요소 · 영역 캡처<small></small></span> <kbd>⇧⌘2</kbd></button>
+    <button data-command="copy-url"><span>현재 주소 복사<small></small></span> <kbd>⌥⌘C</kbd></button>
+    <button data-command="previous-tab"><span>위쪽 탭으로 이동<small></small></span> <kbd>⌥⌘↑</kbd></button>
+    <button data-command="next-tab"><span>아래쪽 탭으로 이동<small></small></span> <kbd>⌥⌘↓</kbd></button>
+    <button data-command="duplicate-tab"><span>현재 탭 복제<small></small></span> <kbd>⌘D</kbd></button>
+  </main>
+  <footer>
+    <p id="status" role="status">⌃ Control · ⌥ Option · ⌘ Command</p>
+    <button id="settings">Chrome 단축키 설정 <span aria-hidden="true">↗</span></button>
+  </footer>
+</body>
+</html>

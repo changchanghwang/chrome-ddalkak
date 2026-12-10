@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>라이브러리 · 딸깍</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body hidden>
+  <header>
+    <div class="shell masthead">
+      <a class="brand" href="studio.html?view=library" aria-label="딸깍 라이브러리"><img src="icons/32.png" width="28" height="28" alt="">딸깍</a>
+      <a class="nav" href="studio.html?view=library">라이브러리</a>
+    </div>
+  </header>
+  <div id="quick-actions" role="group" aria-label="캡처 작업" hidden>
+    <button data-action="copy">복사</button>
+    <button data-action="save">저장</button>
+    <button data-action="edit">편집</button>
+  </div>
+  <main class="shell">
+    <section id="library" hidden>
+      <div class="heading">
+        <h1>라이브러리</h1>
+        <p id="count"></p>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <span class="empty-mark" aria-hidden="true"></span>
+        <h2>아직 저장한 캡처가 없습니다</h2>
+        <p>웹페이지에서 캡처한 뒤 ‘라이브러리에 저장’을 선택하세요.</p>
+      </div>
+      <div id="cards"></div>
+      <template id="card">
+        <a class="card">
+          <div class="thumb"><img loading="lazy" alt=""></div>
+          <strong></strong>
+          <small></small>
+        </a>
+      </template>
+    </section>
+    <section id="capture" hidden>
+      <div class="heading">
+        <div class="capture-header">
+          <h1 id="capture-title">캡처 미리보기</h1>
+          <button id="close" hidden>닫기</button>
+        </div>
+        <p id="source"></p>
+      </div>
+      <div class="workbench">
+        <div class="actions">
+          <button id="edit" aria-expanded="false" aria-controls="tools">편집</button>
+          <div class="outputs">
+            <button id="copy">이미지 복사</button>
+            <button id="save" class="primary">라이브러리에 저장</button>
+          </div>
+        </div>
+        <fieldset id="tools" hidden>
+          <legend class="sr-only">편집 도구</legend>
+          <div class="segmented" aria-label="그리기 도구" role="group">
+            <button data-tool="pen" aria-pressed="true">펜</button>
+            <button data-tool="rectangle" aria-pressed="false">사각형</button>
+          </div>
+          <label class="color-label">색상 <input id="color" type="color" value="#e34a34"></label>
+          <button id="undo" title="⌘ Z / Ctrl Z" disabled>실행 취소</button>
+        </fieldset>
+        <div class="stage">
+          <template id="canvas-template"><canvas id="canvas" role="img" aria-label="캡처 미리보기"></canvas></template>
+        </div>
+        <div class="caption">
+          <span id="dimensions"></span>
+          <span id="drawing-hint" hidden>드래그하여 그리기</span>
+        </div>
+      </div>
+      <button id="delete" class="delete" hidden>라이브러리에서 삭제</button>
+    </section>
+    <p id="status" role="status" aria-live="polite">불러오는 중…</p>
+  </main>
+  <dialog id="discard-dialog" aria-labelledby="discard-title">
+    <h2 id="discard-title">편집한 내용을 버릴까요?</h2>
+    <p>아직 저장하지 않은 변경 사항이 있습니다.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>계속 편집</button>
+      <button value="discard" class="danger">버리고 닫기</button>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">저장한 캡처를 삭제할까요?</h2>
+    <p>이 라이브러리에서 삭제한 캡처는 복구할 수 없습니다.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>취소</button>
+      <button value="delete" class="danger">삭제</button>
+    </form>
+  </dialog>
+</body>
+</html>
